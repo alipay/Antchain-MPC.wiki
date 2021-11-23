@@ -122,13 +122,13 @@ Step 4及以下步骤，仅需要在一台机器上执行，本文档中以在wo
 Step 4. 
 修改morse-stf/example/private_matmul_parties2.py 文件，将
 代码中的
-
+```
 start_local_server(config_file="../conf/config_parties2.json")
-
+```
 修改为
-
+```
 start_clinet(config_file="../conf/config_parties2.json", job_name="workerR")
-
+```
 
 下面分为a, b两条路线，无论那种路线，都只需要在workerR上进行:
 
@@ -141,11 +141,11 @@ Step 5b. 当pre_produce_flag=true 时，首先置morse-stf/conf/config_parties2.
 Step 6b. 待预处理完毕后，再置morse-stf/conf/config_parties2.json文件中的offline_model=false, 于morse-stf/examples 目录下运行python3 private_matmul_parties2.py 。 此时程序会进行双方私有矩阵乘法的安全计算，并输出运算结果。
 
 
-# 单方特征的LR模型训练预测
+## 单方特征的LR模型训练预测
 
-## 三方协议
+### 三方协议
 
-### Local运行
+#### Local运行
 下面给出一个在本机开三端口利用stf进行逻辑回归模型训练\预测的例子, 在本例中，L方有特征，R方有label, 假设他们已经将数据对齐。
 
 Step1. 建立一个工作目录morse-stf, 将morse-stf源代码中 conf, examples, dataset子目录copy到morse-stf工作目录下
@@ -190,7 +190,7 @@ predict_to_file 应填写用来保存预测结果的文件在stf_home 下的相�
 
 Step3. 于morse-stf/examples目录下运行python3 lr_train_and_predict.py
 
-Distribute运行
+#### Distribute运行
 下面给出一个利用三台机器（以下称为workerL，workerR和RS）进行逻辑回归模型训练、预测的例子。在本例中，workerL上有特征，workerR上有label, 且假设数据已经对齐。RS为Random Servies (伪随机数服务器)，它只负责产生伪随机数，并发送给workerL和workerR, 并不从workerL和workerR上接收数据。
 
 Step 1. 在参与计算的三台机器上分别建立工作目录 morse-stf , 并将开源代码中conf, examples, dataset目录分别copy到三台机器的morse-stf下。 
@@ -238,11 +238,11 @@ predict_to_file 应填写用来保存预测结果的文件在stf_home 下的相�
 
 
 Step 3. 在workerL, workerR, RS 上启动服务。
-
+```
 (在workerL上的morse-stf目录下运行) morse-stf-server --player=workerL  --config_file=.\conf\config_ym.json  
 (在workerR上的morse-stf目录下运行) morse-stf-server --player=workerR --config_file=.\conf\config_ym.json 
 (在RS上上的morse-stf目录下运行)    morse-stf-server --player=RS --config_file=.\conf\config_ym.json
-
+```
 
 Step 4及以下步骤，仅需要在一台机器上执行，本文档中以在workerR上执行为例进行说明：
 
@@ -250,13 +250,13 @@ Step 4及以下步骤，仅需要在一台机器上执行，本文档中以在wo
 Step 4. 
 修改morse-stf/examples/lr_train_and_predict.py  文件，将
 代码中的
-
+```
 start_local_server(config_file="../conf/config_ym.json")
-
+```
 修改为
-
+```
 start_clinet(config_file="../conf/config_ym.json", job_name="workerR")
-
+```
 下面分为a, b两条路线，无论那种路线，都只需要在workerR上进行:
 
 路线a:
@@ -1116,12 +1116,12 @@ SharedPair表示一个由和分片形式存储于L, R双方的数据。一个Sha
 MORSE-STF中，只有PrivateTensor有数据载入功能。我们为PrivateTensor提供了如下几个API:
 load_from_numpy()
 load_from_tf_tensor()
- load_first_line_from_file()
- load_from_file()
- load_from_file_withid()
- 其中，前3个得到const PrivateTensor, 后两个得到的是非const PrivateTensor.
+load_first_line_from_file()
+load_from_file()
+load_from_file_withid()
+其中，前3个得到const PrivateTensor, 后两个得到的是非const PrivateTensor.
 
-下面以 load_from_file()为例讲述数据载入方法：
+下面以load_from_file()为例讲述数据载入方法：
 x_train = PrivateTensor(owner='L')
 format_x = [["a"], [0.1], [0.1], [0.1], [0.1], [0.1]]
 x_train.load_from_file(path=path,
