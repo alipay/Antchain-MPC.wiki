@@ -111,10 +111,10 @@ default_fixed_point 字段表示默认的定点位置。
 其余字段在本例中没有用途。
 
 Step 3. 在workerL, workerR 上启动服务。
-
+```
 (在workerL上的morse-stf目录下运行) morse-stf-server --player=workerL  --config_file=.\conf\config_parties2.json  
 (在workerR上的morse-stf目录下运行) morse-stf-server --player=workerR --config_file=.\conf\config_parties2.json    
-
+```
 
 Step 4及以下步骤，仅需要在一台机器上执行，本文档中以在workerR上执行为例进行说明：
 
@@ -1114,18 +1114,22 @@ SharedPair表示一个由和分片形式存储于L, R双方的数据。一个Sha
 # 数据载入
 
 MORSE-STF中，只有PrivateTensor有数据载入功能。我们为PrivateTensor提供了如下几个API:
+```
 load_from_numpy()
 load_from_tf_tensor()
 load_first_line_from_file()
 load_from_file()
 load_from_file_withid()
+```
 其中，前3个得到const PrivateTensor, 后两个得到的是非const PrivateTensor.
 
 下面以load_from_file()为例讲述数据载入方法：
+```
 x_train = PrivateTensor(owner='L')
 format_x = [["a"], [0.1], [0.1], [0.1], [0.1], [0.1]]
 x_train.load_from_file(path=path,
                         record_defaults=format_x, batch_size=batch_size, repeat=repeat, skip_col_num=1)
+```
 其中，path 为数据在磁盘上的绝对路径，format_x为数据格式，batch_size为batch size,
 repeat为读取数据重复次数，skip_col_num为跳过前面的几列。
 
@@ -1133,28 +1137,36 @@ repeat为读取数据重复次数，skip_col_num为跳过前面的几列。
 
 ## 单方特征逻辑回归模型
 对于单方特征的逻辑回归模型，只需要
+```
 from stensorflow.ml.logistic_regression import LogisticRegression
 model = LogisticRegression(num_features=featureNum, learning_rate=learning_rate)
+```
 即可构建模型。其中featureNum为特征数，learning_rate为学习率。
 
 ## 双方特征逻辑回归模型
 对于双方逻辑回归模型，只需要
+```
 from stensorflow.ml.logistic_regression2 import LogisticRegression2
 model = LogisticRegression2(learning_rate=learning_rate, num_features_L=featureNumL, num_features_R=featureNumR)
+```
 其中，featureNumL为workerL方的特征数，featureNumR为workerR方的特征数，learning_rate为学习率。
 
 ## 单方特征全连接神经网络
 只需要
+```
 from stensorflow.ml.nn.networks.DNN import DNN
 model = DNN(feature=x_train, label=y_train, dense_dims=dense_dims)
 model.compile()
+```
 即可构建单方特征的全连接神经网络，其中x_train为特征的PrivateTensor，y_train为label的PrivateTensor, dense_dims是一个int型的list,代表神经网络各层神经元的数量（从第0层，及特征层开始）。例如，对于一个用于解决5分类问题的含一个隐层的全连接神经网络，输入为256维的特征，隐层神经元为128个，输出为一个5维的概率值，则dense_dims=[256,128,5].
 
 ## 双方特征全连接神经网络
 只需要
+```
 from stensorflow.ml.nn.networks.DNN import DNN
 model = DNN(feature=xL_train, label=y_train, dense_dims=dense_dims, feature_another=xR_train)
 model.compile()
+```
 即可构建双方特征的全连接神经网络，其中xL_train为L方特征的PrivateTensor，xR_train为R方特征的PrivateTensor，y_train为label的PrivateTensor, dense_dims是一个int型的list,代表神经网络各层神经元的数量（从第0层，及特征层开始）。例如，对于一个用于解决5分类问题的含一个隐层的全连接神经网络，输入为256维的特征，隐层神经元为128个，输出为一个5维的概率值，则dense_dims=[256,128,5].
 
 ## 单方特征卷积神经网络
@@ -1165,6 +1177,7 @@ model = NETWORKB(feature=x_train, label=y_train, loss="CrossEntropyLossWithSoftm
 model.compile()
 ```
 即可构建单方特征的卷积神经网络，其中x_train为特征的PrivateTensor，y_train为label的PrivateTensor。NetworkB的网络结构如下描述：
+
 ```
 # layers for NETWORKB
 Conv2D(16, (5, 5), activation='relu', use_bias=False),
@@ -1177,6 +1190,7 @@ Dense(10, name="Dense"),
 Activation('softmax')
 ```
 与之类似的，还有NETWORKA, NETWORKC, 和NETWORKD (其中NETWORKA是全连接的神经网络，不是卷积神经网络, 但由于使用场景，定义方法都与卷积神经网络类似，所以在这里一并介绍)。他们的网络结构如下：
+
 ```
 # layers for NETWORKA
 Dense(128, input_dim=28*28),
@@ -1186,6 +1200,7 @@ Activation('relu'),
 Dense(10),
 Activation('softmax')
 ```
+
 ```
 # layers for NETWORKC
 Conv2D(20, (5, 5), activation='relu', use_bias=False),
@@ -1197,6 +1212,7 @@ Dense(500, activation='relu'),
 Dense(10, name="Dense"),
 Activation('softmax')
 ```
+
 ```
 # layers for NETWORKD
 Conv2D(5, (5, 5), activation='relu', use_bias=False),
@@ -1223,7 +1239,7 @@ model.fit(sess=sess, x=x_train, y=y_train, num_batches=train_batch_num)
 即可实现单方特征逻辑回归模型的训练。其中sess为tensorflow的Session对象，x_train为特征的PrivateTensor,
 y_train为label的PrivateTensor, train_batch_num为int,代表要训练多少个batch.
 
-# 双方特征逻辑回归的模型训练
+## 双方特征逻辑回归的模型训练
 只需要
 ```
 model.fit(sess, x_L=xL_train, x_R=xR_train, y=y_train, num_batches=train_batch_num)
@@ -1282,8 +1298,10 @@ model.predict_to_file(sess, x_test, predict_file_name=StfConfig.predict_to_file,
 
 # 协议选择
 MORSE-STF实际上是一个基于混合协议族的多方安全计算系统，允许用户为某功能设置不同的MPC。目前DReLU支持三种协议"const", "log", "linear"，用户只需要在config.json的"protocols"字段进行配置。
+```
     "protocols":
     {
         "drelu": "log"   // DReLU协议选择，可选 "const", "log", "linear"
     }
+```
 示例：不同网络状态下，对于不同的数据集，通过设置不同的DReLU协议来获得更高的训练速度
