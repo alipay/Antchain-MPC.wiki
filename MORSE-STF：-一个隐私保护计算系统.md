@@ -24,17 +24,17 @@ MORSE-STF可以支持三方协议或双方协议。当使用双方协议时，�
 # 系统要求
 MORSE-STF可运行于MAC OS 11.1+ 或 Linux version 3.10.0+
 
-#安装
+# 安装
 
 MORSE-STF的安装很方便，只需要
 pip install morse-stf -i https://pypi.antfin-inc.com/simple/
 即可完成安装。
 
-#运行
+# 运行
 
 在本Tutorials中，以三方协议作为例子讲解如何运行：
 
-##local运行
+## local运行
 
 建立一个工作目录 morse-stf , 并将开源代码中conf, examples, dataset目录copy到morse-stf下。 
 
@@ -199,7 +199,7 @@ LR模块为逻辑回归，NN模块为神经网络。
 
 NN模块中的Layer子模块实现了神经网络的各种Layer, 如Input, Dense, ReLU等；而Network子模块实现了全连接神经网络和卷积神经网络。
 
-常见问题
+# 常见问题
 
 1. Too many open file错误
 
