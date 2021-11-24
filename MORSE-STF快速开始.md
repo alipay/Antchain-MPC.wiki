@@ -47,7 +47,7 @@ pip install morse-stf -i https://pypi.antfin-inc.com/simple/
         "workerR": "0.0.0.0:8887",
         "RS": "0.0.0.0:8888"
     },
-    "stf_home": "/Users/qizhi.zqz/projects/morse-stf/morse-stf",
+    "stf_home": "/xxx...xxx/morse-stf",
     "prf_flag": true,
     "compress_flag": true,
     "default_fixed_point": 14,
@@ -92,9 +92,9 @@ distributed运行较local运行需要多一个步骤，需要在workerL, workerR
         "workerR": "0.0.0.0:8887",
         "RS": "0.0.0.0:8888"
     },
-    "stf_home_workerL": "/Users/qizhi.zqz/projects/morse-stf/morse-stf",
-    "stf_home_workerR": "/Users/qizhi.zqz/projects/morse-stf/morse-stf",
-    "stf_home_RS": "/Users/qizhi.zqz/projects/morse-stf/morse-stf",
+    "stf_home_workerL": "/xxx...xxx/morse-stf",
+    "stf_home_workerR": "/xxx...xxx/morse-stf",
+    "stf_home_RS": "/xxx...xxx/morse-stf",
     "prf_flag": true,
     "compress_flag": true,
     "default_fixed_point": 14,
