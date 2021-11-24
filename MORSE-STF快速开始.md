@@ -5,14 +5,14 @@ MORSE-STF模块是AntChain-MPC的一个子模块，是一个基于tensorflow的�
 
 MORSE-STF可以支持三方协议或双方协议。当使用双方协议时，网络拓扑如下：
 
-<img src="https://lark-assets-prod-aliyun.oss-accelerate.aliyuncs.com/lark/0/2021/png/9589/1633673576592-c6967da0-1460-4f15-b296-a96932420a4c.png?OSSAccessKeyId=LTAI4GGhPJmQ4HWCmhDAn4F5&Expires=1637639541&Signature=GbYWIT7FOiS5sFLk3t9Z%2BsElNFU%3D&response-content-disposition=inline" width="200"  align="middle" />
+<img src="https://github.com/alipay/Antchain-MPC/blob/main/morse-stf/documents/topology_2parties.png" width="200"  align="middle" />
 
 
 由workerL和workerR进行密态运算。
 
 当使用三方协议时，网络拓扑如下：
 
-<img src="https://lark-assets-prod-aliyun.oss-accelerate.aliyuncs.com/lark/0/2021/png/9589/1624588936445-a6a43401-590f-443d-9e86-f61c7cd3d3ab.png?OSSAccessKeyId=LTAI4GGhPJmQ4HWCmhDAn4F5&Expires=1637640068&Signature=aCvYDB%2BHNpzJHIrZpzP1rar9GCs%3D&x-oss-process=image%2Fresize%2Cw_1077%2Climit_0&response-content-disposition=inline" width="200"  align="middle" />
+<img src="https://github.com/alipay/Antchain-MPC/blob/main/morse-stf/documents/topology_3parties.png" width="200"  align="middle" />
 
 其中，RS (Random Service) 生成伪随机数并发送给workerL和workerR, 由workerL和workerR进行密态运算。
 
