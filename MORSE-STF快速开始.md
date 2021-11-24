@@ -27,7 +27,7 @@ MORSE-STF可运行于MAC OS 11.1+ 或 Linux version 3.10.0+
 # 安装
 
 MORSE-STF的安装很方便，只需要
-pip install morse-stf -i https://pypi.antfin-inc.com/simple/
+pip install morse-stf
 即可完成安装。
 
 # 运行
